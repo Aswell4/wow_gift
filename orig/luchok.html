@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>[Гномский переводчик шифров титанов]</title>
+    <title>[Экспериментальный квантовый шифро-анализатор]</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Шрифты: Cinzel для заголовков и Inter/Roboto для текста -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-    
+
     <style>
         /* Пользовательские стили для создания атмосферы гномской инженерии */
         :root {
@@ -31,7 +31,7 @@
             overflow-x: hidden;
             margin: 0;
             /* Металлическая текстура фона с радиальным свечением */
-            background-image: 
+            background-image:
                 radial-gradient(circle at 50% 35%, rgba(0, 140, 255, 0.15) 0%, rgba(11, 15, 20, 0.95) 65%),
                 repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 4px);
         }
@@ -59,7 +59,7 @@
             background: linear-gradient(145deg, rgba(30, 38, 48, 0.92), rgba(15, 20, 26, 0.96));
             border: 3px solid transparent;
             border-image: linear-gradient(135deg, var(--brass-light), var(--brass-dark), var(--brass-mid), var(--brass-light)) 1;
-            box-shadow: 
+            box-shadow:
                 0 0 25px rgba(0, 243, 255, 0.12),
                 inset 0 0 20px rgba(0, 0, 0, 0.9),
                 0 15px 35px rgba(0, 0, 0, 0.7);
@@ -186,6 +186,15 @@
             text-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
             font-weight: 600;
         }
+        .wow-uncommon {
+            color: #1eff00;
+            text-shadow: 0 0 8px rgba(30, 255, 0, 0.65);
+            font-weight: 700;
+        }
+        .wow-item-icon-uncommon {
+            border-color: #1eff00 !important;
+            box-shadow: 0 0 8px rgba(30, 255, 0, 0.65) !important;
+        }
         .wow-rare-btn {
             background: linear-gradient(180deg, #1b2838 0%, #0d1622 100%);
             border: 2px solid #0070dd;
@@ -205,7 +214,7 @@
             80% { transform: translate(1px, 2px) skew(0.5deg); }
         }
         .glitch-mode body, body.glitch-mode {
-            background-image: 
+            background-image:
                 radial-gradient(circle at 50% 35%, rgba(163, 53, 238, 0.22) 0%, rgba(11, 15, 20, 0.95) 65%),
                 repeating-linear-gradient(0deg, rgba(0,243,255,0.03) 0px, rgba(0,243,255,0.03) 2px, transparent 2px, transparent 6px);
         }
@@ -347,17 +356,121 @@
             transition: transform 0.9s cubic-bezier(0.68, -0.55, 0.27, 1.55);
             transform: rotate(180deg);
         }
+
+        /* Иконки предметов в стиле WoW */
+        .wow-item-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+            border-radius: 4px;
+            object-fit: cover;
+            margin-right: 4px;
+            border: 1px solid #9d9d9d;
+            box-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
+        }
+        .wow-item-icon-epic {
+            border-color: #a335ee;
+            box-shadow: 0 0 8px rgba(163, 53, 238, 0.7);
+        }
+
+        /* --- НАТИВНЫЕ ЭФФЕКТЫ КНОПОК-ПУСТЫШЕК --- */
+        #steam-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 900;
+            opacity: 0;
+            transition: opacity 10s ease-out;
+            background:
+                radial-gradient(circle at 25% 35%, rgba(248, 250, 252, 0.92), transparent 55%),
+                radial-gradient(circle at 75% 65%, rgba(226, 232, 240, 0.9), transparent 60%),
+                radial-gradient(circle at 50% 50%, rgba(241, 245, 249, 0.95), rgba(203, 213, 225, 0.85));
+        }
+
+        @keyframes red-alarm-blink {
+            0%, 100% { background-color: rgba(220, 38, 38, 0); }
+            50% { background-color: rgba(220, 38, 38, 0.45); }
+        }
+        .alarm-red-active {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 905;
+            animation: red-alarm-blink 0.6s infinite;
+        }
+
+        @keyframes drunk-sway {
+            0%, 100% { transform: rotate(-2.2deg) translateX(-8px); }
+            50% { transform: rotate(2.2deg) translateX(8px); }
+        }
+        .drunk-ale-effect {
+            filter: blur(2.5px) sepia(0.55) hue-rotate(-10deg) saturate(1.4) !important;
+            transition: filter 10s ease-out;
+            animation: drunk-sway 3.2s ease-in-out infinite;
+        }
+
+        .oil-freeze-effect {
+            filter: sepia(0.9) brightness(0.45) contrast(1.25) !important;
+            transition: filter 10s ease-out;
+        }
+        .oil-freeze-effect *, .oil-freeze-effect *::before, .oil-freeze-effect *::after {
+            animation-play-state: paused !important;
+        }
+
+        @keyframes electric-shock-flash {
+            0%, 100% { background: transparent; }
+            20% { background: rgba(255, 255, 255, 0.68); }
+            40% { background: rgba(250, 204, 21, 0.52); }
+            60% { background: rgba(0, 243, 255, 0.6); }
+            80% { background: rgba(255, 255, 255, 0.72); }
+        }
+        .electric-shock-active {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 910;
+            animation: electric-shock-flash 0.25s infinite;
+        }
+
+        @keyframes chaotic-btn-pulse {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(0.85); }
+        }
+        .btn-pulse-chaos {
+            animation-name: chaotic-btn-pulse !important;
+            animation-iteration-count: infinite !important;
+            animation-direction: alternate !important;
+            animation-timing-function: ease-in-out !important;
+        }
+
+        /* Слой затемнения для глитчей (не смещает fixed-кнопки) */
+        #dim-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.58);
+            pointer-events: none;
+            z-index: 880;
+            opacity: 0;
+            transition: opacity 0.35s ease-in-out;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-between relative selection:bg-cyan-500 selection:text-black">
 
     <!-- Слой для вспышек экрана -->
     <div id="flash-layer"></div>
+    <!-- Слой затемнения (не затрагивает position: fixed кнопки) -->
+    <div id="dim-overlay"></div>
+    <!-- Слои для тумана, тревоги и удара током -->
+    <div id="steam-overlay"></div>
+    <div id="effect-overlay"></div>
 
     <!-- Холст для интерактивных электрических разрядов и искр -->
     <canvas id="electric-canvas"></canvas>
 
-    <!-- Фоновые гигантские шестеренки (SVG) -->
+    <!-- Фоновые гигантские шестеренки (SVG) и градиенты для циферблата -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none z-0 opacity-30">
         <!-- Левая верхняя огромная латунная шестерня -->
         <svg class="absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 animate-gear-slow" viewBox="0 0 200 200">
@@ -429,16 +542,9 @@
     <!-- Верхняя навигационная панель / Статус прибора -->
     <header class="w-full max-w-5xl px-4 pt-6 pb-2 z-10 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-            <!-- Иконка-манометр -->
-            <div class="w-10 h-10 rounded-full border-2 border-[#c5963e] bg-slate-900 flex items-center justify-center shadow-[0_0_12px_rgba(0,243,255,0.4)]">
-                <svg class="w-6 h-6 text-cyan-400 animate-gear-fast" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
-            </div>
             <div>
                 <p class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-amber-300/80 font-semibold">Гномреганские Мастерские</p>
-                <p class="text-xs sm:text-sm font-bold text-slate-200 tracking-wide">Хроно-Синхронизатор v.2027</p>
+                <p class="text-xs sm:text-sm font-bold text-slate-200 tracking-wide">Экспериментальный квантовый шифро-анализатор</p>
             </div>
         </div>
 
@@ -537,19 +643,19 @@
                 </p>
                 <div id="santa-letter" class="text-sm sm:text-base md:text-[17px] text-slate-200 leading-relaxed transition-all text-left space-y-3.5">
                     <p class="text-amber-200 font-semibold text-base sm:text-lg">
-                        Здравствуй, дорогой Лучок!
+                        Здравствуй, дорогой Кукумбер!
                     </p>
                     <p>
                         Если ты читаешь это, значит, мой помощник сделал всё хорошо и ты смог расшифровать тайный шифр! Наверное, мне пора его повысить, как думаешь?
                     </p>
                     <p>
-                        Ну так о чём я! Ты большой молодец, раз справился с шифром так быстро. Конечно же, дело бы было сложным, если бы ты не обзавёлся своим личным <span class="wow-epic">[Гномский переводчик шифров титанов]</span>. Технология эта новая, но многообещающая.
+                        Ну так о чём я! Ты большой молодец, раз справился с шифром так быстро. Конечно же, дело бы было сложным, если бы ты не обзавёлся своим личным <img src="scanner.jpg" onerror="this.onerror=null;this.src='https://placehold.co/32x32/1e1b4b/a335ee?text=S';" alt="scanner.jpg" class="wow-item-icon wow-item-icon-epic" /><span class="wow-epic">[Экспериментальный квантовый шифро-анализатор]</span>. Технология эта новая, но многообещающая.
                     </p>
                     <p>
                         Мои любезные гномы-помощники уверили меня, что всё работает великолепно. Они также говорили что-то про <span class="italic text-slate-300">«непройденное тестирование»</span>, <span class="italic text-slate-300">«экспериментальные технологии»</span> и <span class="italic text-slate-300">«непредвиденные обстоятельства»</span>, но я уже стар стал и плохо понимаю в этих технических тонкостях!
                     </p>
                     <p>
-                        Чтобы подарок был получен совсем-совсем безопасным образом, гномы внедрили в шифр проверочный вопрос, ответ на который знаешь только ты, Лучок!
+                        Чтобы подарок был получен совсем-совсем безопасным образом, гномы внедрили в шифр проверочный вопрос, ответ на который знаешь только ты, Кукумбер!
                     </p>
                     <p>
                         Пройди проверку, что это точно ты, а не хитрый гоблин-крадец шифров! Введи правильный ответ — и ты получишь карту, ведущую к хранилищу, в котором содержится твой подарок.
@@ -613,7 +719,7 @@
 
                 <!-- Плейсхолдер изображения с вопросом -->
                 <div id="question-image-box" class="hidden mb-5 overflow-hidden rounded-lg">
-                    <img id="question-img" src="glitch_puzzle_2.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/560x300/111827/a335ee?text=PLACEHOLDER:+glitch_puzzle_2.jpeg';" alt="Карта с загадкой" class="glitch-img mx-auto rounded-lg border-2 border-[#0070dd] shadow-[0_0_20px_rgba(0,112,221,0.5)] max-w-full h-auto" />
+                    <img id="question-img" src="glitch_puzzle_1.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/560x300/111827/a335ee?text=PLACEHOLDER:+glitch_puzzle_1.jpeg';" alt="Карта с загадкой" class="glitch-img mx-auto rounded-lg border-2 border-[#0070dd] shadow-[0_0_20px_rgba(0,112,221,0.5)] max-w-full h-auto" />
                 </div>
 
                 <!-- Поле ввода 4 цифр -->
@@ -638,14 +744,14 @@
                 </h2>
 
                 <!-- Контейнер для гифок сундука (закрытый / открытый) -->
-                <div class="mb-5">
+                <div id="chest-wrap" class="mb-5">
                     <img id="chest-gif" src="chest-closed.gif" onerror="this.onerror=null;this.src='https://placehold.co/320x240/064e3b/6ee7b7?text=GIF:+chest-closed.gif';" alt="Сундук" class="mx-auto rounded-lg border-2 border-emerald-400 shadow-lg max-w-full h-auto" />
                 </div>
 
                 <!-- Доп меню с картинкой-наградой (появляется после открытия сундука) -->
                 <div id="prize-content" class="hidden mt-4 pt-4 border-t border-emerald-500/40">
-                    <p class="text-sm text-emerald-200 mb-3">Внутри обнаружен предмет: <span class="wow-poor">[Неудачно материализованный обугленный фрагмент карты]</span></p>
-                    <img id="reward-img" src="reward_2.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x320/022c22/a335ee?text=PLACEHOLDER:+reward_2.jpg';" alt="Награда" class="mx-auto rounded-lg border-2 border-[#a335ee] shadow-[0_0_25px_rgba(163,53,238,0.5)] max-w-full h-auto" />
+                    <p class="text-sm text-emerald-200 mb-3">Внутри обнаружен предмет: <img src="map_piece.jpg" onerror="this.onerror=null;this.src='https://placehold.co/32x32/1f2937/9d9d9d?text=M';" alt="map_piece.jpg" class="wow-item-icon" /><span class="wow-poor">[Неудачно материализованный обугленный фрагмент карты]</span></p>
+                    <img id="reward-img" src="reward_1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/500x320/022c22/a335ee?text=PLACEHOLDER:+reward_1.jpg';" alt="Награда" class="mx-auto rounded-lg border-2 border-[#a335ee] shadow-[0_0_25px_rgba(163,53,238,0.5)] max-w-full h-auto" />
                 </div>
             </div>
         </section>
@@ -656,21 +762,24 @@
                 <div class="w-10 h-10 rounded-full bg-slate-800 border border-[#c5963e] flex items-center justify-center text-amber-300 font-bold">⚙️</div>
                 <div>
                     <div class="text-[11px] uppercase text-slate-400 tracking-wider">Синхронизация</div>
-                    <div class="text-sm font-bold text-silver">Точность 99.98%</div>
+                    <div id="sensor-sync" class="text-sm font-bold text-silver">Точность 99.98%</div>
                 </div>
             </div>
             <div class="bg-slate-900/80 border border-slate-600/60 rounded-lg p-4 flex items-center gap-3 shadow-lg">
                 <div class="w-10 h-10 rounded-full bg-slate-800 border border-[#c5963e] flex items-center justify-center text-cyan-300 font-bold">⚡</div>
-                <div>
-                    <div class="text-[11px] uppercase text-slate-400 tracking-wider">Контур Теслы</div>
-                    <div class="text-sm font-bold text-silver">1.21 Гигаватт</div>
+                <div class="flex-1 min-w-0">
+                    <div id="sensor-energy-label" class="text-[11px] uppercase text-slate-400 tracking-wider">Контур Теслы</div>
+                    <div id="sensor-energy-val" class="text-sm font-bold text-silver">1.21 Гигаватт</div>
+                    <div id="sensor-energy-bar-wrap" class="hidden w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-1 border border-red-900/60">
+                        <div id="sensor-energy-bar" class="h-full bg-gradient-to-r from-red-600 via-orange-500 to-yellow-400 transition-all duration-700" style="width: 45%"></div>
+                    </div>
                 </div>
             </div>
             <div class="bg-slate-900/80 border border-slate-600/60 rounded-lg p-4 flex items-center gap-3 shadow-lg">
                 <div class="w-10 h-10 rounded-full bg-slate-800 border border-[#c5963e] flex items-center justify-center text-amber-300 font-bold">🌀</div>
                 <div>
                     <div class="text-[11px] uppercase text-slate-400 tracking-wider">Назначение</div>
-                    <div class="text-sm font-bold text-silver">В Новый 2027 Год</div>
+                    <div id="sensor-dest" class="text-sm font-bold text-silver">В Новый 2027 Год</div>
                 </div>
             </div>
         </div>
@@ -678,12 +787,34 @@
 
     <!-- Футер -->
     <footer class="w-full py-5 px-4 text-center z-10 text-xs text-slate-400 border-t border-slate-800/80 bg-slate-950/60 mt-4">
-        <p class="tracking-wider">Собрано из чистой латуни, закалённой стали и праздничной искры &bull; <span class="text-amber-300/90">С Новым Годом!</span></p>
+        <p class="tracking-wider">Собрано из чистой латуни, закалённой стали <span id="easter-egg-trigger" class="cursor-default select-none">и</span> праздничной искры &bull; <span class="text-amber-300/90">С Новым Годом!</span></p>
     </footer>
+
+    <!-- Модальное окно пасхалки: калибровочный коэффициент -->
+    <div id="calib-modal" class="hidden fixed inset-0 z-[950] flex items-center justify-center bg-black/75 backdrop-blur-sm px-4">
+        <div class="w-full max-w-sm brass-panel p-6 rounded-xl text-center">
+            <div class="rivet rivet-tl"></div>
+            <div class="rivet rivet-tr"></div>
+            <div class="rivet rivet-bl"></div>
+            <div class="rivet rivet-br"></div>
+            <h3 class="font-gnome text-base sm:text-lg text-brass font-bold mb-2">Калибровка</h3>
+            <p class="text-xs text-slate-300 mb-4">Введите калибровочный коэффициент для тонкой подстройки квантового контура:</p>
+            <input id="calib-input" type="text" maxlength="19" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" class="w-full max-w-[260px] text-center font-mono text-sm sm:text-base tracking-widest uppercase py-2.5 px-3 rounded-lg bg-slate-900 border border-[#c5963e] text-cyan-300 focus:outline-none focus:border-cyan-400 mb-4" />
+            <div class="flex items-center justify-center gap-2">
+                <button id="calib-apply-btn" type="button" class="gnome-btn px-5 py-2 rounded-lg text-amber-200 text-xs font-bold uppercase tracking-wider cursor-pointer">Применить</button>
+                <button id="calib-close-btn" type="button" class="px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-slate-300 text-xs font-semibold hover:bg-slate-700 cursor-pointer">Закрыть</button>
+            </div>
+            <p id="calib-msg" class="hidden mt-3 text-xs text-emerald-300 font-semibold"></p>
+        </div>
+    </div>
 
     <script>
         // --- 1. ЖИВЫЕ ЧАСЫ ВНУТРИ ПОРТАЛА ---
+        let isGlitchClockActive = false;
+        let glitchClockAngle = 0;
+
         function updateClock() {
+            if (isGlitchClockActive) return;
             const now = new Date();
             const seconds = now.getSeconds();
             const minutes = now.getMinutes();
@@ -963,7 +1094,7 @@
                 const oldStatus = statusText.textContent;
                 statusText.textContent = 'ЗАВИСЛО! ЧИНИМ МОЛОТКОМ...';
                 statusText.classList.add('text-red-400');
-                showToast('💥 Ой! Вы что-то сломали. Лендинг временно не отвечает (починка через 3 сек)...');
+                showToast('💥 Ой! Вы что-то сломали. Лендинг временно не отвечает...');
                 setTimeout(() => {
                     allBtns.forEach(b => {
                         b.disabled = false;
@@ -974,93 +1105,397 @@
                     isSystemFrozen = false;
                     showToast('🔧 Ударили по корпусу гаечным ключом — снова работает!');
                 }, 3000);
-            },
-            () => {
-                // Вращающиеся слова в заголовке и письме
-                const targets = document.querySelectorAll('#main-title, #santa-letter p');
-                const target = targets[Math.floor(Math.random() * targets.length)];
-                if (!target) return;
-                target.classList.add('spin-crazy');
-                showToast('🌀 Ой! Одно из предложений попало в центрифугу!');
-                setTimeout(() => {
-                    target.classList.remove('spin-crazy');
-                }, 4500);
-            },
-            () => {
-                // Убегающие от курсора кнопки
-                const btns = document.querySelectorAll('.dummy-btn');
-                showToast('🏃‍♂️ Кнопки испугались! Попробуй их теперь поймать!');
-                btns.forEach(btn => {
-                    const evade = () => {
-                        const dx = (Math.random() - 0.5) * 260;
-                        const dy = (Math.random() - 0.5) * 180;
-                        btn.style.transition = 'transform 0.22s ease-out';
-                        btn.style.transform = `translate(${dx}px, ${dy}px) rotate(${(Math.random() - 0.5) * 25}deg)`;
-                    };
-                    btn.addEventListener('mouseenter', evade);
-                    btn.addEventListener('touchstart', evade, { passive: true });
-                });
-            },
-            () => {
-                // Исчезновение случайной кнопки навсегда
-                const visibleBtns = Array.from(document.querySelectorAll('.dummy-btn')).filter(b => b.style.visibility !== 'hidden');
-                if (visibleBtns.length === 0) return;
-                const victim = visibleBtns[Math.floor(Math.random() * visibleBtns.length)];
-                victim.style.transition = 'transform 0.7s ease, opacity 0.7s ease';
-                victim.style.transform = 'scale(0) rotate(360deg)';
-                victim.style.opacity = '0';
-                setTimeout(() => { victim.style.visibility = 'hidden'; }, 700);
-                showToast('🕳️ Кнопку засосало в микропортал. Навсегда. Одной проблемой меньше!');
-            },
-            () => {
-                // Пьяный горизонт (наклон всей страницы)
-                document.body.classList.toggle('drunk-page');
-                showToast('🍺 Кажется, кто-то пролил эль на гироскоп! (Нажмите ещё раз или перезагрузите страницу)');
-                setTimeout(() => {
-                    document.body.classList.remove('drunk-page');
-                }, 4000);
-            },
-            () => {
-                // Аварийный переворот страницы вверх ногами
-                document.body.classList.add('upside-down-page');
-                showToast('🙃 СБОЙ ГРАВИТАЦИИ! Гномы случайно перевернули чертёж!');
-                setTimeout(() => {
-                    document.body.classList.remove('upside-down-page');
-                }, 3200);
-            },
-            () => {
-                // Гравитационный сбой: одна из карточек датчиков или кнопка уезжает за границу экрана
-                const widgets = document.querySelectorAll('main > div.grid > div, .dummy-btn');
-                const victim = widgets[Math.floor(Math.random() * widgets.length)];
-                if (!victim) return;
-                victim.classList.add('gravity-fall');
-                showToast('⚠️ Отвалился датчик! Похоже, мы забыли закрутить пару болтов. Перезагрузите страницу, если станет пусто.');
-            },
-            () => {
-                // Штатное предупреждение с предложением перезагрузки
-                showToast('🛠️ ВНИМАНИЕ: Обнаружен перебор гномских шалостей! Рекомендуем нажать F5 (перезагрузить страницу), пока портал не улетел.');
-                const panel = document.querySelector('.brass-panel');
-                panel.style.transition = 'transform 1.5s ease';
-                panel.style.transform = `translate(${(Math.random() - 0.5) * 40}px, ${(Math.random() - 0.5) * 20}px) rotate(${(Math.random() - 0.5) * 6}deg)`;
             }
         ];
+
+        // --- 4.1. НАТИВНЫЕ ЭФФЕКТЫ ДЛЯ КНОПОК-ПУСТЫШЕК (шанс 30%) ---
+        const steamOverlay = document.getElementById('steam-overlay');
+        const effectOverlay = document.getElementById('effect-overlay');
+
+        function triggerNativeButtonEffect(btn) {
+            const label = btn.textContent;
+
+            if (label.includes('Стравить пар')) {
+                steamOverlay.style.transition = 'opacity 0.8s ease-in';
+                steamOverlay.style.opacity = '1';
+                setTimeout(() => {
+                    steamOverlay.style.transition = 'opacity 15s ease-out';
+                    steamOverlay.style.opacity = '0';
+                }, 850);
+                showToast('💨 Ой! Клапан пара не удержался...');
+                return true;
+            }
+            if (label.includes('Погладить шестеренку')) {
+                const els = document.querySelectorAll('main > div, .brass-panel, .dummy-btn, header');
+                els.forEach(el => {
+                    const deg = (Math.random() > 0.5 ? 1 : -1) * (10 + Math.random() * 20);
+                    el.style.transition = 'transform 0.5s ease-out';
+                    el.style.transform = `rotate(${deg}deg)`;
+                });
+                setTimeout(() => {
+                    els.forEach(el => {
+                        el.style.transition = 'transform 10s ease-in-out';
+                        el.style.transform = '';
+                    });
+                }, 600);
+                showToast('🔧 Шестеренка заурчала... кажется, что-то повело.');
+                return true;
+            }
+            if (label.includes('Самоуничтожение')) {
+                effectOverlay.className = 'alarm-red-active';
+                showToast('🚨 ТРЕВОГА! Активирован протокол самоуничтожения!');
+                setTimeout(() => { effectOverlay.className = ''; }, 7000);
+                return true;
+            }
+            if (label.includes('Пересчитать заклепки')) {
+                const oldText = btn.textContent;
+                const count = Math.floor(Math.random() * 900) + 12;
+                btn.textContent = `найдено заклепок - ${count} штук`;
+                showToast(`📐 Пересчёт завершён: найдено заклепок — ${count} шт.`);
+                setTimeout(() => { btn.textContent = oldText; }, 5000);
+                return true;
+            }
+            if (label.includes('Налить эль')) {
+                document.body.style.transition = 'filter 0.5s ease';
+                document.body.classList.add('drunk-ale-effect');
+                showToast('🍺 Ик! Эль оказался крепковат...');
+                setTimeout(() => {
+                    document.body.classList.remove('drunk-ale-effect');
+                }, 10000);
+                return true;
+            }
+            if (label.includes('Загадочный тумблер')) {
+                const others = Array.from(document.querySelectorAll('.dummy-btn, #auth-btn'));
+                others.forEach(b => {
+                    const dur = (1.1 + Math.random() * 1.4).toFixed(2);
+                    const delay = (-Math.random() * 2).toFixed(2);
+                    b.style.animationDuration = `${dur}s`;
+                    b.style.animationDelay = `${delay}s`;
+                    b.classList.add('btn-pulse-chaos');
+                });
+                showToast('❓ Кажется, тумблер что-то задел...');
+                setTimeout(() => {
+                    others.forEach(b => {
+                        b.classList.remove('btn-pulse-chaos');
+                        b.style.animationDuration = '';
+                        b.style.animationDelay = '';
+                    });
+                }, 5500);
+                return true;
+            }
+            if (label.includes('Смазать ось')) {
+                document.body.classList.add('oil-freeze-effect');
+                showToast('🛢️ Масло оказалось слишком густым...');
+                setTimeout(() => {
+                    document.body.classList.remove('oil-freeze-effect');
+                }, 10000);
+                return true;
+            }
+            if (label.includes('Потрогать провод')) {
+                effectOverlay.className = 'electric-shock-active';
+                showToast('⚡ БЗЗЗЗТ! Провод всё-таки под напряжением!');
+                setTimeout(() => { effectOverlay.className = ''; }, 2000);
+                return true;
+            }
+            if (label.includes('Погладить шестеренку')) {
+                const els = document.querySelectorAll('main > div, .brass-panel, .dummy-btn, header');
+                els.forEach(el => {
+                    const deg = (Math.random() > 0.5 ? 1 : -1) * (10 + Math.random() * 20);
+                    el.style.transition = 'transform 0.5s ease-out';
+                    el.style.transform = `rotate(${deg}deg)`;
+                });
+                setTimeout(() => {
+                    els.forEach(el => {
+                        el.style.transition = 'transform 10s ease-in-out';
+                        el.style.transform = '';
+                    });
+                }, 600);
+                showToast('🔧 Шестеренка довольна! Все детали повело на 10–30°...');
+                return true;
+            }
+            if (label.includes('Самоуничтожение')) {
+                effectOverlay.className = 'alarm-red-active';
+                showToast('🚨 ТРЕВОГА! САМОУНИЧТОЖЕНИЕ (шутка... наверное). 10 сек...');
+                setTimeout(() => { effectOverlay.className = ''; }, 10000);
+                return true;
+            }
+            if (label.includes('Пересчитать заклепки')) {
+                const oldText = btn.textContent;
+                const count = Math.floor(Math.random() * 900) + 12;
+                btn.textContent = `найдено заклепок - ${count} штук`;
+                showToast(`📐 Пересчёт завершён: найдено заклепок — ${count} шт. (3 лишние)`);
+                setTimeout(() => { btn.textContent = oldText; }, 5000);
+                return true;
+            }
+            if (label.includes('Налить эль')) {
+                document.body.style.transition = 'filter 0.5s ease';
+                document.body.classList.add('drunk-ale-effect');
+                showToast('🍺 Ик! Эль оказался крепковат... отпустит через 10 секунд.');
+                setTimeout(() => {
+                    document.body.classList.remove('drunk-ale-effect');
+                }, 10000);
+                return true;
+            }
+            if (label.includes('Загадочный тумблер')) {
+                const others = Array.from(document.querySelectorAll('.dummy-btn, #auth-btn')).filter(b => b !== btn);
+                others.forEach(b => b.classList.add('btn-pulse-chaos'));
+                showToast('❓ Все прочие кнопки сошли с ума!');
+                setTimeout(() => {
+                    others.forEach(b => b.classList.remove('btn-pulse-chaos'));
+                }, 3500);
+                return true;
+            }
+            if (label.includes('Смазать ось')) {
+                document.body.classList.add('oil-freeze-effect');
+                showToast('🛢️ Вы залили механизм густым мазутом! Всё застыло на 10 секунд...');
+                setTimeout(() => {
+                    document.body.classList.remove('oil-freeze-effect');
+                }, 10000);
+                return true;
+            }
+            if (label.includes('Потрогать провод')) {
+                effectOverlay.className = 'electric-shock-active';
+                showToast('⚡ БЗЗЗЗТ! Вас слегка долбануло током (5 секунд)...');
+                setTimeout(() => { effectOverlay.className = ''; }, 5000);
+                return true;
+            }
+            return false;
+        }
 
         document.querySelectorAll('.dummy-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 if (isSystemFrozen) return;
+                // 30% шанс на осмысленный ("нативный") эффект именно этой кнопки
+                if (Math.random() < 0.30) {
+                    const triggered = triggerNativeButtonEffect(btn);
+                    if (triggered) return;
+                }
                 showToast('🛠️ ' + btn.getAttribute('data-msg'));
                 const randomEffect = harmlessEffects[Math.floor(Math.random() * harmlessEffects.length)];
                 randomEffect();
             });
         });
 
-        // --- 5. ВСПОМОГАТЕЛЬНАЯ ФУНКЦИЯ ВСПЫШКИ ---
+        let glitchChaosTimers = [];
+        const glitchBgPalette = [
+            'rgba(220, 38, 38, 0.38)',   // красный
+            'rgba(249, 115, 22, 0.35)',  // оранжевый
+            'rgba(15, 23, 42, 0.95)',    // бесцветный/темный
+            'rgba(0, 140, 255, 0.42)',   // электрический синий
+            'rgba(163, 53, 238, 0.40)',  // фиолетовый
+            'rgba(55, 65, 81, 0.55)',    // темно-серый
+            'rgba(250, 204, 21, 0.35)'   // ярко-желтый
+        ];
+
+        function startGlitchChaos() {
+            // 1. Часы идут в обратном направлении с переменной скоростью (быстро / медленно / стоп)
+            isGlitchClockActive = true;
+            const secEl = document.getElementById('clock-second');
+            const minEl = document.getElementById('clock-minute');
+            const hourEl = document.getElementById('clock-hour');
+            let clockSpeed = -4;
+
+            const speedTimer = setInterval(() => {
+                const modes = [0, -1.5, -6, -18, -0.5, 0];
+                clockSpeed = modes[Math.floor(Math.random() * modes.length)];
+            }, 1400);
+
+            const tickTimer = setInterval(() => {
+                if (!document.body.classList.contains('glitch-mode')) return;
+                glitchClockAngle += clockSpeed;
+                secEl.style.transform = `rotate(${glitchClockAngle * 2.5}deg)`;
+                minEl.style.transform = `rotate(${glitchClockAngle * 0.7}deg)`;
+                hourEl.style.transform = `rotate(${glitchClockAngle * 0.2}deg)`;
+            }, 40);
+
+            // 2. Табло с текстом: в 5 раз чаще (1-2 сек), но в 5 раз менее выраженно и в 3 раза быстрее
+            function schedulePanelGlitch() {
+                if (!document.body.classList.contains('glitch-mode')) return;
+                const delay = 1000 + Math.random() * 1000;
+                const t = setTimeout(() => {
+                    const panel = document.querySelector('.brass-panel');
+                    const action = Math.floor(Math.random() * 3);
+                    if (action === 0) {
+                        const shift = (Math.random() > 0.5 ? 1 : -1) * (2 + Math.random() * 2);
+                        panel.style.transition = 'transform 0.04s linear';
+                        panel.style.transform = `translateX(${shift}vw)`;
+                        setTimeout(() => { panel.style.transform = ''; }, 150);
+                    } else if (action === 1) {
+                        const deg = (Math.random() > 0.5 ? 1 : -1) * (1 + Math.random() * 4);
+                        panel.style.transition = 'transform 0.04s linear';
+                        panel.style.transform = `rotate(${deg}deg)`;
+                        setTimeout(() => { panel.style.transform = ''; }, 150);
+                    } else {
+                        const dimOverlay = document.getElementById('dim-overlay');
+                        dimOverlay.style.opacity = '1';
+                        setTimeout(() => {
+                            dimOverlay.style.opacity = '0';
+                        }, 650);
+                    }
+                    schedulePanelGlitch();
+                }, delay);
+                glitchChaosTimers.push(t);
+            }
+            schedulePanelGlitch();
+
+            // 3. Раз в 5-15 сек тряска + резкая смена цвета фона из ограниченной палитры
+            function scheduleBgGlitch() {
+                if (!document.body.classList.contains('glitch-mode')) return;
+                const delay = 5000 + Math.random() * 10000;
+                const t = setTimeout(() => {
+                    const color = glitchBgPalette[Math.floor(Math.random() * glitchBgPalette.length)];
+                    document.body.style.backgroundImage = `radial-gradient(circle at 50% 40%, ${color} 0%, rgba(11, 15, 20, 0.96) 72%)`;
+                    document.body.style.transform = `translate(${(Math.random()-0.5)*16}px, ${(Math.random()-0.5)*10}px)`;
+                    setTimeout(() => { document.body.style.transform = ''; }, 180);
+                    scheduleBgGlitch();
+                }, delay);
+                glitchChaosTimers.push(t);
+            }
+            scheduleBgGlitch();
+
+            glitchChaosTimers.push(speedTimer, tickTimer);
+        }
+
+        function stopGlitchChaos() {
+            isGlitchClockActive = false;
+            glitchChaosTimers.forEach(id => { clearInterval(id); clearTimeout(id); });
+            glitchChaosTimers = [];
+            document.body.style.backgroundImage = '';
+            document.body.style.transform = '';
+            document.body.style.filter = '';
+            const dimOverlay = document.getElementById('dim-overlay');
+            if (dimOverlay) dimOverlay.style.opacity = '0';
+        }
+
+        // --- 5.1. СБОЙ НИЖНИХ ДАТЧИКОВ ПОСЛЕ ОШИБКИ ---
+        let sensorErrorInterval = null;
+        let sensorDestInterval = null;
+        const glitchAdjectives = ['Н0вый', 'Н€%зв€стный', 'Ав@р%йный', 'Сб0йный', 'Стр@нный', 'Глюч%ный', 'Оп@сный', 'Пр0клятый'];
+        const glitchYearPool = ['202?', '20#7', '1999', '4040', '2027', '0000', '2Ø27', '9999'];
+
+        function startErrorSensors() {
+            if (sensorErrorInterval) return;
+            const syncEl = document.getElementById('sensor-sync');
+            const energyLabel = document.getElementById('sensor-energy-label');
+            const energyVal = document.getElementById('sensor-energy-val');
+            const energyBarWrap = document.getElementById('sensor-energy-bar-wrap');
+            const energyBar = document.getElementById('sensor-energy-bar');
+            const destEl = document.getElementById('sensor-dest');
+
+            syncEl.className = 'text-sm font-bold text-red-400';
+            energyLabel.textContent = 'Утечка энергии';
+            energyLabel.className = 'text-[11px] uppercase text-red-400 tracking-wider font-semibold';
+            energyVal.className = 'text-xs font-bold text-red-300';
+            energyBarWrap.classList.remove('hidden');
+            destEl.className = 'text-sm font-bold text-red-400';
+
+            let syncVal = 16.42;
+            syncEl.textContent = `Точность ${syncVal.toFixed(2)}%`;
+
+            sensorErrorInterval = setInterval(() => {
+                // Медленное колебание точности между 10% и 25%
+                syncVal += (Math.random() - 0.5) * 2.2;
+                syncVal = Math.max(10.01, Math.min(24.99, syncVal));
+                syncEl.textContent = `Точность ${syncVal.toFixed(2)}%`;
+
+                // Колебание шкалы утечки энергии
+                const leak = Math.floor(15 + Math.random() * 82);
+                energyBar.style.width = `${leak}%`;
+                energyVal.textContent = `Утечка ${leak}%`;
+            }, 900);
+
+            sensorDestInterval = setInterval(() => {
+                const adj = glitchAdjectives[Math.floor(Math.random() * glitchAdjectives.length)];
+                const yr = glitchYearPool[Math.floor(Math.random() * glitchYearPool.length)];
+                destEl.textContent = `В ${adj} ${yr} Год`;
+            }, 1400);
+        }
+
+        function worsenErrorSensors() {
+            if (sensorErrorInterval) {
+                clearInterval(sensorErrorInterval);
+                sensorErrorInterval = null;
+            }
+            if (sensorDestInterval) {
+                clearInterval(sensorDestInterval);
+                sensorDestInterval = null;
+            }
+
+            const syncEl = document.getElementById('sensor-sync');
+            const energyLabel = document.getElementById('sensor-energy-label');
+            const energyVal = document.getElementById('sensor-energy-val');
+            const energyBarWrap = document.getElementById('sensor-energy-bar-wrap');
+            const energyBar = document.getElementById('sensor-energy-bar');
+            const destEl = document.getElementById('sensor-dest');
+
+            syncEl.className = 'text-sm font-bold text-red-500 animate-pulse';
+            syncEl.textContent = 'КРИТ. ОШИБКА';
+
+            energyLabel.textContent = 'Утечка энергии';
+            energyLabel.className = 'text-[11px] uppercase text-red-500 tracking-wider font-bold';
+            energyVal.className = 'text-xs font-bold text-red-400 animate-pulse';
+            energyVal.textContent = 'КАТАСТРОФА / ПЕРЕГРУЗ';
+            energyBarWrap.classList.remove('hidden');
+            energyBar.style.width = '100%';
+            energyBar.className = 'h-full bg-red-600 animate-pulse';
+
+            destEl.className = 'text-sm font-bold text-red-500 animate-pulse';
+            destEl.textContent = 'СБ0Й! НЕ%ЗВ€СТН0';
+        }
+
         function triggerFlash(className) {
             const flashLayer = document.getElementById('flash-layer');
             const div = document.createElement('div');
             div.className = className;
             flashLayer.innerHTML = '';
             flashLayer.appendChild(div);
+        }
+
+        function activateGlitchMode() {
+            const lightningAudio = new Audio('lightning.ogg');
+            lightningAudio.volume = 0.7;
+            lightningAudio.play().catch(() => {});
+
+            triggerFlash('screen-flash');
+            document.body.classList.add('glitch-mode');
+            isOverdrive = true;
+            loadingPanel.classList.add('hidden');
+            puzzlePanel.classList.remove('hidden');
+            statusText.textContent = 'СБ0Й С%СТЕМЫ!!';
+            statusText.classList.replace('text-cyan-300', 'text-purple-400');
+
+            // Искажение ~60% текста письма Дедушки Зимы, ~40% остается прежним
+            santaLetter.innerHTML = `
+                <p class="text-amber-200 font-semibold text-base sm:text-lg">
+                    Здр@вств#й, д0р0г0й Кукумб€р!
+                </p>
+                <p>
+                    €сли ты ч%т@€шь эт0, зн@чит м0й п0м0щн%к сд€л@л вс# х0р0ш0 % ты см0г р@сш%фр0в@ть т@йный ш%фр! Н@в€рн0€, мн€ п0р@ €г0 п0выс%ть, к@к дум@€шь?
+                </p>
+                <p>
+                    Ну т@к 0 ч#м я! Ты б0льш0й м0л0д€ц, р@з спр@в%лся с ш%фр0м т@к быстр0. К0н€чн0 ж€, д€л0 бы был0 сл0жным, €сли бы ты н€ 0бз@в€лся св0%м л%чным <img src="scanner.jpg" onerror="this.onerror=null;this.src='https://placehold.co/32x32/1e1b4b/a335ee?text=S';" alt="scanner.jpg" class="wow-item-icon wow-item-icon-epic" /><span class="wow-epic">[Эксп€р%м€нт@льный кв@нт0вый ш%фр0-@н@л%з@т0р]</span>. Т€хн0л0г%я эт@ н0в@я, н0 мн0г00б€щ@ющ@я.
+                </p>
+                <p>
+                    М0% люб€зны€ гн0мы-п0м0щн%к% ув€р%л% м€ня, чт0 вс# р@б0т@€т в€л%к0л€пн0. 0н% т@кж€ г0в0р%л% чт0-т0 пр0 <span class="italic text-slate-300">«н€пр0йд€нн0€ т€ст%р0в@н%€»</span>, <span class="italic text-slate-300">«эксп€р%м€нт@льны€ т€хн0л0г%%»</span> % <span class="italic text-slate-300">«н€пр€дв%д€нны€ 0бст0ят€льств@»</span>, н0 я уж€ ст@р ст@л % пл0х0 п0н%м@ю в эт%х т€хн%ч€ск%х т0нк0стях!
+                </p>
+                <p>
+                    Чт0бы п0д@р0к был п0луч€н с0вс€м-с0вс€м б€з0п@сным 0бр@з0м, гн0мы вн€др%л% в ш%фр пр0в€р0чный в0пр0с, 0тв€т н@ к0т0рый зн@€шь т0льк0 ты, Кукумб€р!
+                </p>
+                <p>
+                    Пр0йд% пр0в€рку, чт0 эт0 т0чн0 ты, @ н€ х%трый г0бл%н-кр@д€ц ш%фр0в! Вв€д% пр@в%льный 0тв€т — % ты п0луч%шь к@рту, в€дущую к хр@н%л%щу, в к0т0р0м с0д€рж%тся тв0й п0д@р0к.
+                </p>
+                <p class="text-cyan-200/90 font-medium">
+                    Д@, к@рт@ ср@зу ж€ м@т€р%@л%зу€тся прям0 у т€бя в л@д0нях!
+                </p>
+                <p>
+                    Н€ т€ряй вр€м€н% — 0тг@д@й ск0р€€ з@г@дку % б€г% з@ п0д@рк0м, друж0к!
+                </p>
+                <p class="text-right text-amber-300 font-bold pt-2 border-t border-slate-800/80">
+                    — Тв0й Д€душк@ З%м@!
+                </p>`;
+
+            startGlitchChaos();
+            startErrorSensors();
         }
 
         // --- 6. КНОПКА [Гномский проверятель подлинности] И 10-СЕК ЗАГРУЗКА ---
@@ -1075,7 +1510,7 @@
 
         const loadingSteps = [
             { p: 6, text: 'Инициализация шестеренок... и поиск потерянной отвертки...' },
-            { p: 14, text: 'Проверка уровня эльфийской и гоблинской хитрости...' },
+            { p: 14, text: 'Проверка уровня гоблинской хитрости...' },
             { p: 23, text: 'Подсчет шестеренок... потеряно 3 штуки, добавлено 2 лишние...' },
             { p: 32, text: 'Протирка линз и сдувание пыли с конденсатора...' },
             { p: 42, text: 'Калибровка бороды Дедушки Зимы...' },
@@ -1090,69 +1525,200 @@
             { p: 100, text: 'КРИТИЧЕСКИЙ СБОЙ! ПЕРЕХОД В АВАРИЙНЫЙ ПРОТОКОЛ.' }
         ];
 
+        const calibratedLoadingSteps = [
+            { p: 12, text: 'Применение поправочного коэффициента...' },
+            { p: 28, text: 'Синхронизация латунных шестеренок... идеально!' },
+            { p: 46, text: 'Стабилизация квантового контура...' },
+            { p: 65, text: 'Калибровка завершена. Отклонение: 0.00%.' },
+            { p: 84, text: 'Подготовка матрицы изображения...' },
+            { p: 100, text: 'УСПЕШНО! СИСТЕМА ГОТОВА К ВЫВОДУ.' }
+        ];
+
+        // --- 6.1. ПАСХАЛКА: КАЛИБРОВОЧНЫЙ КОЭФФИЦИЕНТ ---
+        let isCalibrated = false;
+        const easterEggTrigger = document.getElementById('easter-egg-trigger');
+        const calibModal = document.getElementById('calib-modal');
+        const calibInput = document.getElementById('calib-input');
+        const calibApplyBtn = document.getElementById('calib-apply-btn');
+        const calibCloseBtn = document.getElementById('calib-close-btn');
+        const calibMsg = document.getElementById('calib-msg');
+
+        // Форматирование строки в 16-значный хеш вида XXXX-XXXX-XXXX-XXXX
+        function formatCalibHash(raw) {
+            const clean = raw.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 16);
+            const parts = clean.match(/.{1,4}/g);
+            return parts ? parts.join('-') : '';
+        }
+
+        // Автоматическая расстановка дефисов при ручном вводе
+        calibInput.addEventListener('input', () => {
+            calibInput.value = formatCalibHash(calibInput.value);
+        });
+
+        // Корректное распределение скопированного хеша при вставке (Ctrl+V / paste)
+        calibInput.addEventListener('paste', (e) => {
+            e.preventDefault();
+            const pasted = (e.clipboardData || window.clipboardData).getData('text') || '';
+            calibInput.value = formatCalibHash(pasted);
+        });
+
+        easterEggTrigger.addEventListener('click', () => {
+            calibMsg.classList.add('hidden');
+            calibInput.value = '';
+            calibModal.classList.remove('hidden');
+            setTimeout(() => calibInput.focus(), 50);
+        });
+
+        calibCloseBtn.addEventListener('click', () => {
+            calibModal.classList.add('hidden');
+        });
+
+        calibApplyBtn.addEventListener('click', () => {
+            const val = calibInput.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+            // Для теста успех при вводе всех нулей (например, 0000-0000-0000-0000 или 00000)
+            if (val.length > 0 && /^0+$/.test(val)) {
+                isCalibrated = true;
+            }
+            calibMsg.textContent = 'Поправочный коэффициент успешно применён.';
+            calibMsg.classList.remove('hidden');
+            setTimeout(() => {
+                calibModal.classList.add('hidden');
+            }, 1300);
+        });
+
         authBtn.addEventListener('click', () => {
             authSection.classList.add('hidden');
             loadingPanel.classList.remove('hidden');
 
+            const steps = isCalibrated ? calibratedLoadingSteps : loadingSteps;
             let step = 0;
             const interval = setInterval(() => {
-                if (step < loadingSteps.length) {
-                    const current = loadingSteps[step];
+                if (step < steps.length) {
+                    const current = steps[step];
                     loadingStatus.textContent = current.text;
                     loadingPercent.textContent = current.p + '%';
                     loadingBar.style.width = current.p + '%';
-                    if (step >= 7) {
-                        loadingStatus.className = 'text-amber-300 font-mono';
-                    }
-                    if (step >= 11) {
-                        loadingStatus.className = 'text-red-400 font-mono font-bold';
+                    if (isCalibrated) {
+                        loadingStatus.className = 'text-emerald-300 font-mono font-bold';
+                    } else {
+                        if (step >= 7) {
+                            loadingStatus.className = 'text-amber-300 font-mono';
+                        }
+                        if (step >= 11) {
+                            loadingStatus.className = 'text-red-400 font-mono font-bold';
+                        }
                     }
                     step++;
                 } else {
                     clearInterval(interval);
-                    activateGlitchMode();
+                    if (isCalibrated) {
+                        startCalibratedFlow();
+                    } else {
+                        activateGlitchMode();
+                    }
                 }
-            }, 1850);
+            }, isCalibrated ? 900 : 1850);
         });
 
-        function activateGlitchMode() {
-            triggerFlash('screen-flash');
-            document.body.classList.add('glitch-mode');
-            isOverdrive = true;
+        function startCalibratedFlow() {
+            triggerFlash('screen-flash-green');
+            document.body.classList.add('success-mode');
             loadingPanel.classList.add('hidden');
-            puzzlePanel.classList.remove('hidden');
-            statusText.textContent = 'СБ0Й С%СТЕМЫ!!';
-            statusText.classList.replace('text-cyan-300', 'text-purple-400');
+            statusText.textContent = 'КАЛИБРОВКА ИДЕАЛЬНА';
+            statusText.className = 'text-xs font-semibold text-emerald-400 tracking-wider';
 
-            // Искажение ~60% текста письма Дедушки Зимы, ~40% остается прежним
-            santaLetter.innerHTML = `
-                <p class="text-amber-200 font-semibold text-base sm:text-lg">
-                    Здр@вств#й, д0р0г0й Лу4oK!
-                </p>
-                <p>
-                    €сли ты ч%т@€шь эт0, зн@чит м0й п0м0щн%к сд€л@л вс# х0р0ш0 % ты см0г р@сш%фр0в@ть т@йный ш%фр! Н@в€рн0€, мн€ п0р@ €г0 п0выс%ть, к@к дум@€шь?
-                </p>
-                <p>
-                    Ну т@к 0 ч#м я! Ты б0льш0й м0л0д€ц, р@з спр@в%лся с ш%фр0м т@к быстр0. К0н€чн0 ж€, д€л0 бы был0 сл0жным, €сли бы ты н€ 0бз@в€лся св0%м л%чным <span class="wow-epic">[Гн0мск%й п€р€в0дч%к ш%фр0в т%т@н0в]</span>. Т€хн0л0г%я эт@ н0в@я, н0 мн0г00б€щ@ющ@я.
-                </p>
-                <p>
-                    М0% люб€зны€ гн0мы-п0м0щн%к% ув€р%л% м€ня, чт0 вс# р@б0т@€т в€л%к0л€пн0. 0н% т@кж€ г0в0р%л% чт0-т0 пр0 <span class="italic text-slate-300">«н€пр0йд€нн0€ т€ст%р0в@н%€»</span>, <span class="italic text-slate-300">«эксп€р%м€нт@льны€ т€хн0л0г%%»</span> % <span class="italic text-slate-300">«н€пр€дв%д€нны€ 0бст0ят€льств@»</span>, н0 я уж€ ст@р ст@л % пл0х0 п0н%м@ю в эт%х т€хн%ч€ск%х т0нк0стях!
-                </p>
-                <p>
-                    Чт0бы п0д@р0к был п0луч€н с0вс€м-с0вс€м б€з0п@сным 0бр@з0м, гн0мы вн€др%л% в ш%фр пр0в€р0чный в0пр0с, 0тв€т н@ к0т0рый зн@€шь т0льк0 ты, Лу4оК!
-                </p>
-                <p>
-                    Пр0йд% пр0в€рку, чт0 эт0 т0чн0 ты, @ н€ х%трый г0бл%н-кр@д€ц ш%фр0в! Вв€д% пр@в%льный 0тв€т — % ты п0луч%шь к@рту, в€дущую к хр@н%л%щу, в к0т0р0м с0д€рж%тся тв0й п0д@р0к.
-                </p>
-                <p class="text-cyan-200/90 font-medium">
-                    Д@, к@рт@ ср@зу ж€ м@т€р%@л%зу€тся прям0 у т€бя в л@д0нях!
-                </p>
-                <p>
-                    Н€ т€ряй вр€м€н% — 0тг@д@й ск0р€€ з@г@дку % б€г% з@ п0д@рк0м, друж0к!
-                </p>
-                <p class="text-right text-amber-300 font-bold pt-2 border-t border-slate-800/80">
-                    — Тв0й Д€душк@ З%м@!
-                </p>`;
+            // Показываем puzzle_full.jpeg без глитчей и ввода ответа
+            const calibratedBox = document.createElement('div');
+            calibratedBox.id = 'calibrated-panel';
+            calibratedBox.className = 'mt-8 p-6 rounded-xl bg-emerald-950/60 border-2 border-emerald-400/80 shadow-[0_0_25px_rgba(16,185,129,0.25)] text-center';
+            calibratedBox.innerHTML = `
+                <p class="text-xs font-mono text-emerald-300 mb-3">✔ Расшифровка выполнена без потерь</p>
+                <img src="puzzle_full.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/560x300/064e3b/6ee7b7?text=PLACEHOLDER:+puzzle_full.jpeg';" alt="Полная карта" class="mx-auto rounded-lg border-2 border-emerald-400 shadow-lg max-w-full h-auto mb-5" />
+                <div id="auto-val-wrap" class="hidden max-w-md mx-auto">
+                    <div class="flex justify-between items-center text-xs mb-1.5 font-mono text-emerald-200">
+                        <span>Автоматическая валидация...</span>
+                        <span id="auto-val-pct">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-emerald-500/60">
+                        <div id="auto-val-bar" class="h-full bg-gradient-to-r from-emerald-600 via-emerald-400 to-lime-300 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            `;
+            document.querySelector('.brass-panel').insertBefore(calibratedBox, rewardPanel);
+
+            // Через 3 секунды запускаем прогресс-бар автоматической валидации
+            setTimeout(() => {
+                const wrap = document.getElementById('auto-val-wrap');
+                const bar = document.getElementById('auto-val-bar');
+                const pct = document.getElementById('auto-val-pct');
+                wrap.classList.remove('hidden');
+
+                let p = 0;
+                const valTimer = setInterval(() => {
+                    p += 10;
+                    bar.style.width = `${p}%`;
+                    pct.textContent = `${p}%`;
+                    if (p >= 100) {
+                        clearInterval(valTimer);
+                        wrap.classList.add('hidden');
+                        showCalibratedReward();
+                    }
+                }, 350);
+            }, 3000);
+        }
+
+        function playChestSequence() {
+            const chestWrap = document.getElementById('chest-wrap');
+            chestWrap.classList.remove('hidden');
+            prizeContent.classList.add('hidden');
+            chestGif.onerror = null;
+            chestGif.src = 'chest-closed.gif';
+
+            // 1. Закрытый сундук — 3 секунды ожидания, затем открытый
+            setTimeout(() => {
+                chestGif.onerror = () => {
+                    chestGif.onerror = null;
+                    chestGif.src = OPEN_CHEST_FALLBACK;
+                };
+                chestGif.src = OPEN_CHEST_GIF;
+
+                // Проигрываем звук открытия сундука с доп. задержкой 1 секунда
+                setTimeout(() => {
+                    const openChestAudio = new Audio('open_chest.ogg');
+                    openChestAudio.volume = 0.7;
+                    openChestAudio.play().catch(() => {});
+                }, 1000);
+
+                // 2. Через 2 секунды открытый сундук исчезает, показывается найденный предмет
+                setTimeout(() => {
+                    chestWrap.classList.add('hidden');
+                    prizeContent.classList.remove('hidden');
+                }, 2000);
+            }, 3000);
+        }
+
+        function showCalibratedReward() {
+            triggerFlash('screen-flash-green');
+            rewardPanel.classList.remove('hidden');
+            const rewardTitle = rewardPanel.querySelector('h2');
+            if (rewardTitle) {
+                rewardTitle.textContent = 'Проверка пройдена идеально! Материализация награды...';
+            }
+            const prizeText = prizeContent.querySelector('p');
+            if (prizeText) {
+                prizeText.innerHTML = 'Внутри обнаружен предмет: <img src="full_map_icon.jpg" onerror="this.onerror=null;this.src=\'https://placehold.co/32x32/052e16/1eff00?text=M\';" alt="full_map_icon.jpg" class="wow-item-icon wow-item-icon-uncommon" /><span class="wow-uncommon">[Прекрасно материализованная карта]</span>';
+            }
+            const rewardImg = document.getElementById('reward-img');
+            if (rewardImg) {
+                rewardImg.src = 'map_full.jpg';
+                rewardImg.onerror = function() {
+                    this.onerror = null;
+                    this.src = 'https://placehold.co/500x320/022c22/1eff00?text=PLACEHOLDER:+map_full.jpg';
+                };
+                rewardImg.classList.remove('border-[#a335ee]');
+                rewardImg.classList.add('border-[#1eff00]');
+            }
+            playChestSequence();
         }
 
         // --- 7. ПОКАЗ ВОПРОСА И ПРОВЕРКА 4 ЦИФР ---
@@ -1166,7 +1732,7 @@
         const prizeContent = document.getElementById('prize-content');
 
         // ВРЕМЕННЫЙ ПРАВИЛЬНЫЙ КОД (можно поменять на любой)
-        const CORRECT_CODE = '0501';
+        const CORRECT_CODE = '1234';
 
         // Локальные файлы рядом с 1441f19754335ca4638bfdf1aea00c6d.html
         const OPEN_CHEST_GIF = 'chest-open.gif';
@@ -1180,24 +1746,20 @@
             const val = codeInput.value.trim();
 
             if (val === CORRECT_CODE) {
-                // УСПЕХ: зеленая вспышка, открытие сундука и награда
+                // УСПЕХ: зеленая вспышка, оставляем картинку пазла видимой, запускаем анимацию сундука
+                stopGlitchChaos();
                 triggerFlash('screen-flash-green');
                 document.body.classList.remove('glitch-mode');
                 document.body.classList.add('success-mode');
-                puzzlePanel.classList.add('hidden');
+                questionImageBox.classList.remove('hidden');
+                codeInput.disabled = true;
+                submitCodeBtn.disabled = true;
+                showQuestionBtn.classList.add('hidden');
                 rewardPanel.classList.remove('hidden');
                 statusText.textContent = 'ПРОВЕРКА ПРОЙДЕНА';
                 statusText.className = 'text-xs font-semibold text-emerald-400 tracking-wider';
 
-                // Через 1.5 сек "открываем" сундук и показываем награду
-                setTimeout(() => {
-                    chestGif.onerror = () => {
-                        chestGif.onerror = null;
-                        chestGif.src = OPEN_CHEST_FALLBACK;
-                    };
-                    chestGif.src = OPEN_CHEST_GIF;
-                    prizeContent.classList.remove('hidden');
-                }, 1500);
+                playChestSequence();
             } else {
                 // ОШИБКА: красная вспышка, блокировка ввода
                 triggerFlash('screen-flash-red');
@@ -1207,6 +1769,7 @@
                 errorBox.classList.remove('hidden');
                 statusText.textContent = 'ОШИБКА! ПЕРЕЗАГРУЗИТЕ';
                 statusText.className = 'text-xs font-semibold text-red-400 tracking-wider';
+                worsenErrorSensors();
             }
         });
     </script>
