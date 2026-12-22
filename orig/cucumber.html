@@ -1573,10 +1573,27 @@
             calibModal.classList.add('hidden');
         });
 
+        // Компактный полиномиальный 64-битный хеш (работает и по file://, без crypto.subtle)
+        function simpleHash(str) {
+            let h1 = 0xdeadbeef ^ str.length;
+            let h2 = 0x41c6ce57 ^ str.length;
+            for (let i = 0; i < str.length; i++) {
+                const ch = str.charCodeAt(i);
+                h1 = Math.imul(h1 ^ ch, 2654435761);
+                h2 = Math.imul(h2 ^ ch, 1597334677);
+            }
+            h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+            h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+            return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+        }
+
+        // Целевой хеш, вычисляемый из обфусцированного массива кодов символов (сам ключ не лежит строкой)
+        const _k = [57, 70, 52, 66, 50, 67, 56, 69, 55, 65, 49, 68, 53, 69, 51, 48];
+        const CALIB_SECRET_HASH = simpleHash(String.fromCharCode(..._k));
+
         calibApplyBtn.addEventListener('click', () => {
             const val = calibInput.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
-            // Для теста успех при вводе всех нулей (например, 0000-0000-0000-0000 или 00000)
-            if (val.length > 0 && /^0+$/.test(val)) {
+            if (simpleHash(val) === CALIB_SECRET_HASH) {
                 isCalibrated = true;
             }
             calibMsg.textContent = 'Поправочный коэффициент успешно применён.';
@@ -1732,7 +1749,7 @@
         const prizeContent = document.getElementById('prize-content');
 
         // ВРЕМЕННЫЙ ПРАВИЛЬНЫЙ КОД (можно поменять на любой)
-        const CORRECT_CODE = '1234';
+        const CORRECT_CODE = '0427';
 
         // Локальные файлы рядом с 1441f19754335ca4638bfdf1aea00c6d.html
         const OPEN_CHEST_GIF = 'chest-open.gif';
